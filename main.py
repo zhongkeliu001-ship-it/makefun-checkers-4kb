@@ -1,9 +1,8 @@
 import json,os,sys,urllib.request
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit(1)
-F="abcdefgh"
 MR=(0,2,4,7,11,16,24,34)
 CF=(0,1,2,3,3,2,1,0)
-NL=15000
+NL=18000
 ND=0
 class A(Exception):pass
 def rc(i):
@@ -58,11 +57,11 @@ def ev(b):
     if p>0:X.append((r,c))
     else:Y.append((r,c))
   if nb>nw:
-   for r,c in Y:t+=8*max(abs(2*r-7),abs(2*c-7))
-   for r,c in X:t+=2*(14-min(abs(r-a)+abs(c-d) for a,d in Y))
+   for r,c in Y:t+=12*max(abs(2*r-7),abs(2*c-7))
+   for r,c in X:t+=3*(14-min(abs(r-a)+abs(c-d) for a,d in Y))
   else:
-   for r,c in X:t-=8*max(abs(2*r-7),abs(2*c-7))
-   for r,c in Y:t-=2*(14-min(abs(r-a)+abs(c-d) for a,d in X))
+   for r,c in X:t-=12*max(abs(2*r-7),abs(2*c-7))
+   for r,c in Y:t-=3*(14-min(abs(r-a)+abs(c-d) for a,d in X))
  return t
 def do(b,m,s):
  pa,cp=m;p=b[pa[0]];b[pa[0]]=0;v=[]
@@ -81,10 +80,10 @@ def qs(b,s,a,bb,q):
  if not ms:return-10000
  cp=[m for m in ms if m[1]]
  if not cp:
-  v=s*ev(b)
+  v=s*ev(b)+2*len(ms)
   if v>=bb:return bb
   return v if v>a else a
- if q>8:return s*ev(b)
+ if q>12:return s*ev(b)
  cp.sort(key=lambda m:-len(m[1]))
  for m in cp:
   u=do(b,m,s);v=-qs(b,-s,-bb,-a,q+1);un(b,m,u)
@@ -121,10 +120,11 @@ def ch(pos,lg):
   cs.append((mv,(pa,tuple(cp))))
  cs.sort(key=lambda t:(-len(t[1][1]),-(t[1][0][-1]>>2)*s))
  n=sum(1 for p in b if p)
- X=8 if n<=6 else 7
+ X=9 if n<=4 else 8 if n<=6 else 7
  global ND
  ND=0;bm=cs[0][0]
- for D in range(3,X+1):
+ for D in range(5,X+1):
+  cs.sort(key=lambda t:t[0]!=bm)
   bv=-99999;a=-99999;cm=None
   try:
    for mv,m in cs:
@@ -145,5 +145,3 @@ while 1:
  if g["status"]=="done":break
  while g["status"]=="your_move":
   g=post("/move",{"game":g["game"],"move":ch(g["position"],g["legal_moves"])})
- print(f"game {g['game']}: {g['outcome']} by {g['reason']}",file=sys.stderr)
-print(f"done: {g.get('wins')}W {g.get('draws')}D {g.get('losses')}L",file=sys.stderr)
