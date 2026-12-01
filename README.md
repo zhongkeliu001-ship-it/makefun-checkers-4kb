@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/zhongkeliu001-ship-it/makefun-checkers-4kb/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/zhongkeliu001-ship-it/makefun-checkers-4kb/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+
 # makefun-checkers-4kb
 
 [![make.fun live](https://img.shields.io/badge/make.fun-live-brightgreen)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
